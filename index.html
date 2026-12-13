@@ -185,6 +185,7 @@ const roadMat=(()=>{
  tex.wrapT=T.RepeatWrapping;
  tex.encoding=T.sRGBEncoding;
  tex.anisotropy=4;
+  tex.needsUpdate=true;
  return new T.MeshStandardMaterial({map:tex,roughness:.92});
 }
 
