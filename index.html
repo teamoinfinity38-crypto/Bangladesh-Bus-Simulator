@@ -134,6 +134,66 @@ const roadMat=(()=>{
  t.anisotropy=4;
  return new T.MeshStandardMaterial({map:t,roughness:.98});
 })();
+ function makeVillageMat(type){
+ const c=document.createElement('canvas');
+ c.width=512;c.height=512;
+ const x=c.getContext('2d');
+
+ if(type==='brick'){
+  x.fillStyle='#9c5944';
+  x.fillRect(0,0,512,512);
+  for(let y=0;y<512;y+=32){
+   for(let a=-64;a<512;a+=64){
+    const xx=a+((y/32)%2)*32;
+    x.fillStyle='#b66e54';
+    x.fillRect(xx+2,y+2,60,28);
+    x.fillStyle='rgba(55,35,28,.22)';
+    x.fillRect(xx+2,y+27,60,3);
+   }
+  }
+ }else if(type==='tin'){
+  x.fillStyle='#62696b';
+  x.fillRect(0,0,512,512);
+  for(let y=0;y<512;y+=24){
+   x.fillStyle='#899194';
+   x.fillRect(0,y,512,5);
+   x.fillStyle='#42494b';
+   x.fillRect(0,y+6,512,4);
+  }
+  for(let i=0;i<900;i++){
+   x.fillStyle=`rgba(25,30,30,${Math.random()*.13})`;
+   x.fillRect(Math.random()*512,Math.random()*512,2+Math.random()*8,2);
+  }
+ }else if(type==='plaster'){
+  x.fillStyle='#cdbb98';
+  x.fillRect(0,0,512,512);
+  for(let i=0;i<2200;i++){
+   x.fillStyle=`rgba(75,55,35,${Math.random()*.12})`;
+   x.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*4,1+Math.random()*4);
+  }
+ }else{
+  x.fillStyle='#69472e';
+  x.fillRect(0,0,512,512);
+  for(let y=0;y<512;y+=18){
+   x.fillStyle='rgba(25,12,5,.25)';
+   x.fillRect(0,y,512,2);
+  }
+ }
+
+ const tex=new T.CanvasTexture(c);
+ tex.wrapS=T.RepeatWrapping;
+ tex.wrapT=T.RepeatWrapping;
+ tex.encoding=T.sRGBEncoding;
+ tex.anisotropy=4;
+ return new T.MeshStandardMaterial({map:tex,roughness:.92});
+}
+
+const villageMats={
+ brick:makeVillageMat('brick'),
+ tin:makeVillageMat('tin'),
+ plaster:makeVillageMat('plaster'),
+ wood:makeVillageMat('wood')
+};
  function buildChunk(c){const z0=-c*CL,z1=z0-CL,r=rnd(c*7919+13),g=new T.Group(),acc={};
  const st=(k,a,b,o1,o2,y,col,ro)=>{const A=acc[k]||(acc[k]={p:[],u:[],i:[],col,ro}),n=M.max(1,M.ceil((a-b)/6)),v0=A.p.length/3;for(let j=0;j<=n;j++){const z=a-(a-b)*j/n,x=cx(z);A.p.push(x+o1,y,z,x+o2,y,z);A.u.push(0,-z/8,1,-z/8)}for(let j=0;j<n;j++){const q=v0+2*j;A.i.push(q,q+1,q+2,q+1,q+3,q+2)}};
  st('road',z0,z1,-4.6,4.6,.05,0x353a3d,.9);st('sh',z0,z1,-6.4,-4.6,.03,0x8a7b5a,1);st('sh',z0,z1,4.6,6.4,.03,0x8a7b5a,1);
@@ -146,8 +206,8 @@ const roadMat=(()=>{
   else if(q<.5){const t=cy(.22,7,mt(0x7a5a3a),0,3.5,0,P);t.rotation.z=.07*s;for(let a=0;a<7;a++){const f=new T.Group();f.position.set(.4*s,7,0);f.rotation.y=a*.9;P.add(f);bx(3.2,.07,.55,mt(0x3a8a3a),1.5,0,0,f).rotation.z=-.3}}
   else if(q<.6){cy(.12,2,mt(0x6a8a3a),0,1,0,P);sp(1.4,.7,1.4,mt(0x7cc04a),0,2.1,0,P)}
   else if(q<.72){
- const wall=mt(pick([0xcdb48a,0xb8805a,0xd9d2c0,0x9fb7a0,0xd6c49c]));
- const roof=mt(pick([0x3b6fa0,0x9c4f33,0x7d8a90,0x2e7d5b,0x555555]),.8);
+ const wall=pick([villageMats.brick,villageMats.plaster]);
+ const roof=villageMats.tin;
  bx(5,2.5,3.8,wall,0,1.25,0,P);
 
  // ঢালু টিনের চাল
@@ -171,8 +231,8 @@ const roadMat=(()=>{
  }
 }
 else if(q<.78){
- const wall=mt(pick([0xd9c9a0,0xc66a4a,0x9ab0c0,0xe0d4bd]));
- const roof=mt(pick([0x555555,0x9c4f33,0x3b6fa0]),.8);
+ const wall=pick([villageMats.brick,villageMats.plaster]);
+ const roof=villageMats.tin;
 
  // গ্রামের দোকান
  bx(4.8,2.8,3.8,wall,0,1.4,0,P);
