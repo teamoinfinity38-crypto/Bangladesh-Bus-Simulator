@@ -82,8 +82,33 @@ function makeBus(o){const g=new T.Group(),b=new T.Group(),E=new T.Group(),I=new 
  up.envMap=lw.envMap=ENV;up.envMapIntensity=lw.envMapIntensity=P?1:.5;if(P)ENVM.push(up,lw);[[0,up],[1,lw]].forEach(([n,m])=>{const k=new T.Mesh(makeBus.geo[n],m);k.castShadow=!!P;k.receiveShadow=true;E.add(k)});
  const blk=mt(0x0c0d0e,.5),chr=mt(0xc9d2d4,.25);chr.envMap=ENV;chr.metalness=.9;
  bx(2.6,.1,10.4,mt(o.st,.4),0,1.62,0,E);bx(2.54,.95,8.5,glass,0,2.58,.15,E);for(let z=-3.7;z<4.3;z+=1.2)bx(2.56,.98,.08,up,0,2.58,z,E);
- g.ws=bx(2.3,1.68,.05,glass,0,2.5,-4.98,E);g.ws.rotation.x=.4;bx(2.2,.8,.05,glass,0,2.9,5.32,E);bx(.05,1.9,1.15,mt(0x0a1a22,.2),-1.27,2.05,-3.7,E);
- bx(1.5,.55,.08,blk,0,1.15,-5.36,E);for(let i=0;i<3;i++)bx(1.5,.04,.09,chr,0,1+i*.17,-5.37,E);bx(2.6,.28,.36,mt(0x2a2d30,.5),0,.72,-5.28,E);
+ g.ws=bx(2.3,1.68,.05,glass,0,2.5,-4.98,E);g.ws.rotation.x=.4;
+                    // Front windshield wipers
+for(const x of [-.62,.62]){
+ const arm=bx(.035,.035,.72,blk,x,2.05,-5.08,E);
+ arm.rotation.x=-.22;
+ const blade=bx(.045,.035,.48,chr,x,1.98,-5.16,E);
+ blade.rotation.x=-.22;
+}
+ bx(2.2,.8,.05,glass,0,2.9,5.32,E);bx(.05,1.9,1.15,mt(0x0a1a22,.2),-1.27,2.05,-3.7,E);
+                    // Coach side mirrors
+for(const x of [-1,1]){
+ const arm=bx(.07,.07,.62,blk,x*1.35,2.65,-4.65,E);
+ arm.rotation.x=-.25;
+ const mirror=bx(.12,.48,.32,chr,x*1.48,2.72,-4.9,E);
+ mirror.rotation.x=-.12;
+}
+ bx(1.5,.55,.08,blk,0,1.15,-5.36,E);
+ // Front grille vertical bars
+for(let x=-.55;x<=.55;x+=.275){
+ bx(.035,.46,.035,chr,x,1.15,-5.415,E);
+}
+ for(let i=0;i<3;i++)bx(1.5,.04,.09,chr,0,1+i*.17,-5.37,E);bx(2.6,.28,.36,mt(0x2a2d30,.5),0,.72,-5.28,E);
+                    // Coach front center badge
+const badge=cy(.16,.055,chr,0,.76,-5.48,E);
+badge.rotation.x=M.PI/2;
+const badgeRing=cy(.21,.035,blk,0,.76,-5.46,E);
+badgeRing.rotation.x=M.PI/2;
  for(const x of[-.95,.95]){bx(.55,.38,.1,blk,x,1.3,-5.34,E);bx(.42,.26,.11,mt(0xfff3b0,.3,0xffe9a0),x,1.3,-5.36,E);bx(.5,.05,.11,mt(0xffffff,.3,0xffffff),x,1.1,-5.36,E);bx(.35,.7,.08,mt(0xe02a20,.4,0xa00a0a),x,1.5,5.34,E);
   for(const z of[-3.4,3]){const ar=cy(.74,.5,blk,x*1.26,.68,z,E);ar.rotation.z=M.PI/2}
   W.push(wheel(x*1.2,-3.4,b,.62),wheel(x*1.2,3,b,.62));bx(.06,.06,.5,blk,x*1.45,2.5,-4.6,I);bx(.1,.62,.28,blk,x*1.66,2.45,-4.75,I)}
