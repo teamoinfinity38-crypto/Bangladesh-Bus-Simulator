@@ -202,10 +202,8 @@ const villageMats={
  for(let z=z0;z>z1;z-=30){st('f'+pick(paddy),z,z-30,-70,-6.4,-.03,pick(paddy),1);st('g'+pick(paddy),z,z-30,6.4,70,-.03,pick(paddy),1);if(r()<.3){const s=r()<.5?-1:1;st('w',z,z-30,s>0?15:-19,s>0?19:-15,-.01,0x3f93ad,.2)}}
  for(const k in acc){const A=acc[k],ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(A.p,3));ge.setAttribute('normal',new T.Float32BufferAttribute(A.p.map((_,i)=>i%3===1?1:0),3));ge.setIndex(A.i);ge.setAttribute('uv',new T.Float32BufferAttribute(A.u,2));const m=new T.Mesh(ge,k==='road'?roadMat:mt(A.col,A.ro));m.receiveShadow=true;g.add(m)}
  const leaf=[0x2f7a34,0x3b8a3a,0x25692f,0x4a9a3a];
- for(let z=z0-4;z>z1;z-=10)for(const s of[-1,1]){const q=r(),x=cx(z)+s*(10+r()*9),P=new T.Group();P.position.set(x,0,z);P.rotation.y=-s*M.PI/2;g.add(P);
-  if(q<.32){const k=.8+r()*.7;cy(.25*k,2.8*k,mt(0x68472b),0,1.4*k,0,P);sp(2*k,1.7*k,2*k,mt(pick(leaf)),0,3.6*k,0,P)}
-  else if(q<.5){const t=cy(.22,7,mt(0x7a5a3a),0,3.5,0,P);t.rotation.z=.07*s;for(let a=0;a<7;a++){const f=new T.Group();f.position.set(.4*s,7,0);f.rotation.y=a*.9;P.add(f);bx(3.2,.07,.55,mt(0x3a8a3a),1.5,0,0,f).rotation.z=-.3}}
-  else if(q<.6){cy(.12,2,mt(0x6a8a3a),0,1,0,P);sp(1.4,.7,1.4,mt(0x7cc04a),0,2.1,0,P)}
+
+ 
     else if(q<.72){
    const wall=pick([villageMats.brick,villageMats.plaster]);
    const roof=villageMats.tin;
@@ -261,29 +259,7 @@ const villageMats={
    // দোকানের ছাউনি ও বেঞ্চ
    bx(5,.15,1.2,mt(0xb52d25),0,2.25,2.5,P);
    bx(2,.15,.55,mt(0x70452b),0,.55,3.1,P);
-  }
-}
-else if(q<.78){
- const wall=pick([villageMats.brick,villageMats.plaster]);
- const roof=villageMats.tin;
-
- // গ্রামের দোকান
- bx(4.8,2.8,3.8,wall,0,1.4,0,P);
- bx(5.2,.15,4.2,roof,0,2.85,0,P);
-
- // দোকানের সামনের শাটার
- bx(2.8,1.9,.12,mt(0x777777),0,1.05,1.96,P);
-
- // দোকানের সাইনবোর্ড
- bx(4,.65,.16,mt(0x176b42),0,2.55,2.05,P);
- plane(pick(signs.slice(0,2)),3.4,.85,0,3.2,2.55,2.16,P);
-
- // দোকানের ছাউনি
- bx(5,.15,1.2,mt(0xb52d25),0,2.25,2.5,P);
-
- // সামনের বেঞ্চ
- bx(2,.15,.55,mt(0x70452b),0,.55,3.1,P);
-}
+  } 
   else if(q<.8&&M.abs(z)%30<10){cy(.15,5,mt(0x555),-2.2,2.5,0,P);cy(.15,5,mt(0x555),2.2,2.5,0,P);plane(pick(signs.slice(2)),6,2.2,0,5,0,0,P)}
   if(r()<.25){const d=new T.Group();d.position.set(cx(z)+s*(50+r()*14),0,z);sp(7,5,7,mt(0x2a6a30),0,3,0,d);g.add(d)}
   if(z%40===-4%40||!(M.floor(-z)%40<10)){} }
